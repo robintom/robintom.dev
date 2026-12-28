@@ -16,8 +16,4 @@ Primarily working with languages and tools that let me build reliable, performan
 
 ## Get in Touch
 
-The best way to reach me is via [GitHub](https://github.com/robintom) or email.
-
----
-
-*This site is built with [Hugo](https://gohugo.io/) and hosted on [Cloudflare Pages](https://pages.cloudflare.com/).*
+The best way to reach me is via [GitHub](https://github.com/robintom) or [email](mailto:hi@robintom.dev).

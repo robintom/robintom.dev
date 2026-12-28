@@ -64,21 +64,35 @@ Every push to `main` will auto-deploy.
 ## Project Structure
 
 ```
-├── content/posts/    # Blog posts (markdown)
-├── content/about.md  # About page
-├── layouts/          # HTML templates
-├── static/css/       # Stylesheet
-├── static/js/        # Theme toggle
-└── hugo.toml         # Configuration
+├── content/            # Posts, TILs and the About page (markdown)
+├── layouts/
+│   ├── index.html              # Home: headline, story buttons, branch
+│   ├── _default/section.html   # /posts/ and /til/
+│   ├── _default/single.html    # A post or a TIL
+│   ├── _default/list.html      # Topic pages
+│   ├── page/single.html        # About
+│   └── partials/               # Head, header, footer, lists, robin loader
+├── assets/css/         # base, home, lists, article (joined by Hugo)
+├── assets/js/          # Joined by Hugo into two files
+│   ├── core, sky, site         # Every page: theme, clock, copy buttons, filter
+│   └── everything else         # The robin: home, Posts, TIL and About only
+├── assets/robin/       # The 3D models
+├── static/             # Images and cache headers
+└── hugo.toml           # Configuration
 ```
 
 ## Customization
 
-- **Site title/author**: Edit `hugo.toml`
-- **Colors**: Edit CSS variables in `static/css/style.css`
-- **Intro text**: Edit `layouts/index.html`
-- **About page**: Edit `content/about.md`
+- **Intro, email, GitHub, footer**: `[params]` in `hugo.toml`
+- **Colors**: the first lines of `assets/css/base.css`
+- **Line under Posts and TIL**: `intro` in each `_index.md`
+- **About page**: `content/about.md`
+- **Headline**: `layouts/index.html`. The robin stands on certain letters, so if you change the words, update `perches` in `assets/js/home.js` too.
 
-## Documentation
+New posts and TILs show up on the branch and in the lists by themselves. A topic filter appears once a list has six entries.
 
-See `DEVLOG.md` for detailed explanations of how everything works.
+## The robin and the clock
+
+The robin follows the visitor's own clock: it stretches at dawn, slows down in the evening, and sleeps from 10 pm to 5 am when the page is dark. It snows from 15 December to 5 January.
+
+To see another hour, add `?time=night&snow=on` to an address. `time` can be `dawn`, `day`, `evening` or `night`, and `snow` can be `on` or `off`.

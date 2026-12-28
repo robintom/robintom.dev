@@ -1,0 +1,7 @@
+{{- /* The 3D robin. Only the home, Posts, TIL and About pages load this. */ -}}
+{{- $files := slice }}
+{{- range slice "snow" "engine" "robin-actor" "bird" "props" "nest" "branch" "home" "lists" "boot" }}{{ $files = $files | append (resources.Get (printf "js/%s.js" .)) }}{{ end }}
+{{- $robin := $files | resources.Concat "js/robin.bundle.js" | minify | fingerprint }}
+{{- $model := resources.Get "robin/robin-model.js" | fingerprint }}
+{{- $friends := resources.Get "robin/robinlo-model.js" | fingerprint }}
+<script defer src="{{ $robin.RelPermalink }}" data-robin="{{ $model.RelPermalink }}" data-robinlo="{{ $friends.RelPermalink }}"></script>

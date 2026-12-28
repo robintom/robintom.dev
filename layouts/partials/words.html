@@ -1,0 +1,7 @@
+{{- /* The heading row shared by Posts, TIL and About. */ -}}
+<nav class="words" aria-label="Sections">
+  {{- $here := .RelPermalink }}
+  {{- range slice (slice "posts" "Posts") (slice "til" "TIL") (slice "about" "About") }}
+  {{- $url := printf "/%s/" (index . 0) }}<a href="{{ $url }}" data-tab="{{ index . 0 }}"{{ if eq $url $here }} aria-current="page"{{ end }}><span class="w">{{ index . 1 }}</span></a>
+  {{- end }}
+</nav>

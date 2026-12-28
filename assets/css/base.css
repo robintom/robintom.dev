@@ -1,0 +1,46 @@
+/* Colours. "late" is after ten at night on the visitor's clock, when the page cools down with the light on the robin. */
+html{--font:Geist,"Helvetica Neue",Arial,sans-serif;--bg:#f2f2f0;--ink:#191817;--mut:#66635f;--line:#dbd9d5;--hl:#e4e2de;--hot:#c4400a;color-scheme:light;background:var(--bg)}
+html[data-theme=dark]{--bg:#090909;--ink:#f1efeb;--mut:#93908a;--line:#242321;--hl:#1b1a19;--hot:#ff7a3d;color-scheme:dark}
+html[data-theme=dark][data-hour=late]{--bg:#05070b;--ink:#dce3ec;--mut:#8791a0;--line:#1b212b;--hl:#141a23}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow-x:clip}
+:root{
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.v h1,.v h2,.v h3,.v p,.v ul{margin:0}
+.v button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.v a{color:inherit}
+.v img{display:block}
+.v pre{overflow-x:auto;margin:0}
+.v code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.v :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.v{--w:660px;background:var(--bg);color:var(--ink);min-height:100svh;font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;font-synthesis:none;padding-bottom:110px}
+/* ---------- Shared parts ---------- */
+.v h1,.v h2,.v h3{font-weight:500;text-wrap:balance}
+.v .top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:20px clamp(18px,4vw,40px);font-size:15px}
+.v .top a{text-decoration:none;color:var(--mut);display:inline-flex;align-items:center;min-height:44px;transition:color 150ms ease}
+.v .top .name{color:var(--ink);font-weight:500}
+.v .top nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px)}
+@media (hover:hover) and (pointer:fine){.v .top a:hover,.v .theme:hover{color:var(--ink)}}
+.v .press{transition:transform 160ms var(--ease-out),color 150ms ease,background-color 150ms ease}
+.v .press:active{transform:scale(.97)}
+.v .theme{width:44px;height:44px;display:grid;place-items:center;color:var(--mut);margin-right:-13px}
+.v .theme .sun,[data-theme=dark] .theme .moon{display:none}[data-theme=dark] .theme .sun{display:block}
+.v .u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3.5px;text-decoration-color:color-mix(in srgb,var(--ink) 32%,transparent);transition:text-decoration-color 150ms ease}
+@media (hover:hover) and (pointer:fine){.v .u:hover{text-decoration-color:var(--ink)}}
+.v .copy{display:inline-grid;color:var(--ink);text-align:left}
+.v .copy span{grid-area:1/1;transition:opacity 180ms ease,filter 180ms ease;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3.5px;text-decoration-color:color-mix(in srgb,var(--ink) 32%,transparent)}
+.v .copy span+span,.v .copy.done span:first-child{opacity:0;filter:blur(3px)}.v .copy.done span+span{opacity:1;filter:none}
+.v .copy span+span{text-decoration:none}
+.v [data-hl]{position:relative}
+.v .hl{position:absolute;left:0;right:0;top:0;opacity:0;background:var(--hl);border-radius:var(--r,10px);transition:transform 190ms var(--ease-out),height 190ms var(--ease-out),opacity 150ms ease;pointer-events:none}
+.v .row{position:relative;display:block;text-decoration:none}
+.v{position:relative;overflow-x:clip}
+.v footer{display:flex;justify-content:space-between;gap:20px;margin-top:84px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:14.5px}
+@media(max-width:400px){.v .top nav{gap:13px}.v .top{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.v *{transition-duration:0s!important}}

@@ -1,0 +1,54 @@
+/* Posts and TILs. `.text` styles whatever Markdown produces, on the About page too. */
+.v .art{max-width:var(--w);margin:0 auto;padding:clamp(40px,8vh,92px) 20px 40px}
+.v .art h1{font-size:clamp(27px,4.2vw,38px);line-height:1.14;letter-spacing:-.028em}
+.v .meta{color:var(--mut);font-size:14.5px;display:flex;gap:16px;margin-top:16px!important}
+.v .art .dek{margin-top:30px;font-size:18px;line-height:1.55}
+.v .art h1 code{font-size:.9em;letter-spacing:-.04em}
+.v .text{margin-top:34px;overflow-wrap:break-word}
+.v .text>:first-child{margin-top:0}
+.v .text p,.v .text li,.v .text dd{color:color-mix(in srgb,var(--ink) 86%,var(--bg));text-wrap:pretty}
+.v .text>*+*{margin-top:16px}
+.v .text h2{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:54px}
+.v .text h3{font-size:17.5px;font-weight:600;letter-spacing:-.012em;line-height:1.35;margin-top:34px}
+.v .text h4{font-size:16px;font-weight:600;margin:26px 0 0}
+.v .text h2,.v .text h3,.v .text h4{scroll-margin-top:32px}.v .text h2+*,.v .text h3+*{margin-top:12px}
+.v .text a:not(.pic){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3.5px;text-decoration-color:color-mix(in srgb,var(--ink) 38%,transparent);transition:text-decoration-color 150ms ease}
+.v .text ul,.v .text ol{padding-left:20px}.v .text ul{list-style:none}.v .text ul>li{position:relative}.v .text li+li{margin-top:8px}.v .text li>*+*{margin-top:10px}
+.v .text ul>li::before{content:"";position:absolute;left:-19px;top:.78em;width:8px;height:1px;background:var(--mut)}
+.v .text li::marker{color:var(--mut);font-variant-numeric:tabular-nums}
+.v .text code{font-size:.875em}.v .text strong{font-weight:600;color:var(--ink)}
+.v .text .highlight{position:relative;background:var(--hl);border-radius:10px;margin:22px 0}
+.v .text pre{padding:18px 18px 20px;font-size:13px;line-height:1.65;border-radius:10px;background:var(--hl)}.v .text pre code{font-size:inherit}.v .text .highlight pre{background:none!important}
+.v .text .highlight .copy{position:absolute;right:6px;top:5px;font-size:13px;padding:7px 10px!important;color:var(--mut);background:var(--hl);border-radius:8px;text-align:right}.v .text .copy span{text-decoration:none}
+.v .text table{display:block;overflow-x:auto;border-collapse:collapse;font-size:15px;line-height:1.5;margin:22px 0}
+.v .text th,.v .text td{text-align:left;vertical-align:top;padding:9px 22px 9px 0;border-bottom:1px solid var(--line)}.v .text th{font-weight:500;color:var(--mut)}.v .text td:last-child,.v .text th:last-child{padding-right:0;width:100%}.v .text td:first-child{white-space:nowrap}
+.v .text .pic{display:block;margin:26px 0;padding:14px;background:#fff;border-radius:10px}.v .text img{max-width:100%;height:auto}
+.v .text blockquote{margin:22px 0;padding-left:18px;border-left:2px solid var(--line)}.v .text blockquote p{color:var(--mut)}
+.v .text hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+.v .text .note{background:var(--hl);border-radius:10px;padding:16px 18px;margin:22px 0}.v .note-label{font-weight:600}.v .note-body>*+*{margin-top:10px}
+.v .text .footnotes{font-size:14.5px;margin-top:52px}
+.v .lists .text{max-width:36em;font-size:17.5px;line-height:1.65}
+.v .inside{display:none;margin-top:28px;border-block:1px solid var(--line)}.v .inside summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;list-style:none;font-weight:500}.v .inside summary::-webkit-details-marker{display:none}
+.v .inside summary::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 1.5px 1.5px 0;rotate:45deg;translate:-4px -2px;transition:rotate 200ms var(--ease-out)}.v .inside[open] summary::after{rotate:225deg;translate:-4px 2px}
+.v .inside ol{list-style:none;margin:0;padding:0 0 12px}.v .inside li a{display:block;padding:8px 0;color:var(--mut);text-decoration:none;line-height:1.4}
+.v .filed{margin-top:56px!important;color:var(--mut);font-size:15px;line-height:1.7}.v .filed a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3.5px}
+.v .art .end{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 28px}
+@media(hover:hover) and (pointer:fine){.v .text a:hover{text-decoration-color:var(--ink)}.v .filed a:hover,.v .inside li a:hover,.v .text .copy:hover{color:var(--ink)}}
+/* On phones the copy button gets its own line, so it never covers the code */
+@media(max-width:640px){html[data-js] .v .text .highlight pre{padding-top:42px}}
+@media(prefers-reduced-motion:no-preference){html:has(.ticks){scroll-behavior:smooth}}
+
+/* Section marks in the left margin, and the same list inside the page where there is no margin */
+.v .ticks{position:fixed;left:26px;top:50%;translate:0 -50%;display:grid;z-index:4}
+.v .ticks a{display:flex;align-items:center;gap:10px;height:24px;text-decoration:none;font-size:13px;color:var(--mut)}
+.v .ticks i{width:22px;height:1.5px;background:var(--mut);opacity:.45;transform:scaleX(.6);transform-origin:0 50%;transition:transform 220ms var(--ease-out),opacity 200ms ease,background-color 200ms ease}
+.v .ticks span{opacity:0;transform:translateX(-5px);transition:opacity 150ms ease,transform 200ms var(--ease-out);white-space:nowrap;max-width:calc((100vw - var(--w))/2 - 84px);overflow:hidden;text-overflow:ellipsis}
+.v .ticks [data-on] i{transform:none;opacity:1;background:var(--ink)}.v .ticks [data-on] span{color:var(--ink)}
+.v .ticks:hover span,.v .ticks:focus-within span{opacity:1;transform:none}
+@media(max-width:1180px){.v .ticks{display:none}}
+@media(max-width:1180px){.v .inside{display:block}}
+
+/* Code colours: four, so the comments and strings carry the reading */
+html{--c-com:#6e6a65;--c-key:#a33a08;--c-str:#3d6636;--c-num:#7a4a9c;--c-fn:#1f5a8a}html[data-theme=dark]{--c-com:#8d8983;--c-key:#ff9a6b;--c-str:#a9cf9c;--c-num:#cfa8ec;--c-fn:#8fc1ea}
+.chroma :is(.c,.c1,.cm,.ch,.cs,.cp,.cpf){color:var(--c-com)}.chroma :is(.k,.kd,.kn,.kp,.kr,.kt,.kc,.ow){color:var(--c-key)}.chroma :is(.s,.s1,.s2,.sb,.sc,.sd,.si,.sx,.sr,.ss,.sa,.se){color:var(--c-str)}.chroma :is(.m,.mb,.mf,.mh,.mi,.il,.mo){color:var(--c-num)}.chroma :is(.nf,.fm,.nc,.nn,.nd,.na,.nb,.nt,.no){color:var(--c-fn)}
+@media print{.v .top nav,.v .ticks,.v .inside,.v .copy,.v canvas,.v .end{display:none!important}}

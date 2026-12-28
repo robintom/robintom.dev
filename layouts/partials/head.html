@@ -24,30 +24,26 @@
   {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
 {{ end -}}
 
-{{/* Browser chrome colour matches the paper / ink ground */}}
-<meta name="theme-color" content="#F6F1E8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15120F" media="(prefers-color-scheme: dark)">
+{{/* Browser chrome colour matches the page. site.js keeps it in step with the theme button. */}}
+<meta name="theme-color" content="#f2f2f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
 
 {{/* Favicon - you can add your own later */}}
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
-{{/* Preload critical resources */}}
+{{/* Theme and hour, set before the first paint so nothing flashes. The hour is the visitor's own clock; see assets/js/sky.js. */}}
+<script>
+  (function (h) {
+    var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) h.dataset.theme = 'dark';
+    var t = new Date().getHours(), q = new URLSearchParams(location.search).get('time');
+    h.dataset.hour = q ? (q === 'night' ? 'late' : q) : t >= 22 || t < 5 ? 'late' : 'day'; h.dataset.js = '';
+  })(document.documentElement);
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 
-{{/* Google Fonts - Instrument Serif for display, Newsreader for body, JetBrains Mono for UI/code */}}
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-{{/* Main stylesheet */}}
-<link rel="stylesheet" href="/css/style.css">
-
-{{/* Theme initialization - runs before page renders to prevent flash */}}
-<script>
-  (function() {
-    const saved = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (saved === 'dark' || (!saved && prefersDark)) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-  })();
-</script>
+{{ $css := slice (resources.Get "css/base.css") (resources.Get "css/home.css") (resources.Get "css/lists.css") (resources.Get "css/article.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">

@@ -1,33 +1,12 @@
+{{- /* Topic pages: /tags/ and /tags/<topic>/ */ -}}
 {{ define "main" }}
-<div class="wrap page-pad">
-<header class="page-header">
-  <h1 class="page-title">{{ .Title }}</h1>
-  {{ with .Description }}
-    <p class="page-description">{{ . }}</p>
-  {{ end }}
-</header>
-
-{{ if .Pages }}
-  <ul class="item-list">
-    {{ range .Pages }}
-      <li class="item">
-        <a href="{{ .Permalink }}" class="item-link">
-          <time class="item-date" datetime="{{ .Date.Format "2006-01-02" }}">
-            {{ .Date.Format "Jan 2" }}
-          </time>
-          <div class="item-content">
-            <h3 class="item-title">{{ .Title | .RenderString }}</h3>
-            {{ with .Description }}
-              <p class="item-description">{{ . }}</p>
-            {{ end }}
-            {{ if eq .Section "posts" }}
-              <div class="item-meta">{{ math.Round (div (countwords .Content) 200.0) }} min read</div>
-            {{ end }}
-          </div>
-        </a>
-      </li>
-    {{ end }}
-  </ul>
-{{ end }}
-</div>
+<main class="topic">
+  <h1>{{ if eq .Kind "taxonomy" }}Topics{{ else }}{{ .Title }}{{ end }}</h1>
+  <div class="sheet">
+    {{ if eq .Kind "taxonomy" }}
+    <ul class="topics">{{ range .Data.Terms.ByCount }}<li><a class="u" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span>{{ .Count }}</span></li>{{ end }}</ul>
+    {{ else }}{{ partial "rows.html" (dict "pages" .Pages "dek" true) }}<p class="more-topics"><a class="u" href="/tags/">All topics</a></p>{{ end }}
+  </div>
+  {{ partial "footer.html" . }}
+</main>
 {{ end }}

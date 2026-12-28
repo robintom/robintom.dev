@@ -1,10 +1,7 @@
 {{ define "main" }}
-<div class="error-page">
-  {{ partial "sky.html" (dict "small" true) }}
-  <div class="wrap error-inner">
-    <div class="error-code">404</div>
-    <p class="error-message">This page doesn&rsquo;t exist.</p>
-    <a href="/" class="arrow-link">Go back home <span aria-hidden="true">&rarr;</span></a>
-  </div>
-</div>
+<main class="topic lost">
+  <h1>This page doesn’t exist.</h1>
+  <p class="intro">The address may be mistyped, or the page has moved.</p>
+  <p class="end"><a class="u" href="/">Home</a><a class="u" href="/posts/">All posts</a><a class="u" href="/til/">All TILs</a></p>
+</main>
 {{ end }}
