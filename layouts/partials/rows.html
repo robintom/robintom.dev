@@ -1,0 +1,23 @@
+{{- /* A list of posts or TILs, grouped by year. Params: pages, and dek to show descriptions. */ -}}
+{{- $pages := .pages }}{{ $dek := .dek }}{{ $year := "" }}
+{{- /* The topic filter appears once there are six or more entries, with up to six topics that are used more than once. */ -}}
+{{- if ge (len $pages) 6 }}
+  {{- $uses := slice }}
+  {{- range $tag, $weighted := site.Taxonomies.tags }}
+    {{- $n := len (intersect $pages $weighted.Pages) }}
+    {{- if gt $n 1 }}{{ $uses = $uses | append (dict "name" $weighted.Page.LinkTitle "key" (urlize $tag) "n" $n) }}{{ end }}
+  {{- end }}
+  {{- with $uses }}
+<div class="filter" role="group" aria-label="Filter by topic" hidden><button class="press" type="button" data-tag="" aria-pressed="true">All</button>
+    {{- range first 6 (sort . "n" "desc") }}<button class="press" type="button" data-tag="{{ .key }}" aria-pressed="false">{{ .name }}</button>{{ end -}}
+</div>
+  {{- end }}
+{{- end }}
+<ul class="index">
+  {{- range $pages }}
+  {{- $y := .Date.Format "2006" }}{{ $tags := slice }}{{ range .Params.tags }}{{ $tags = $tags | append (lower (urlize .)) }}{{ end }}
+  <li{{ if ne $y $year }} class="first"{{ end }} data-tags="{{ delimit $tags "|" }}"><span class="year">{{ $y }}</span><a href="{{ .RelPermalink }}"><b>{{ .Title | .RenderString }}</b>{{ if $dek }}{{ with .Description }}<span>{{ . }}</span>{{ end }}{{ end }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time></li>
+  {{- $year = $y }}
+  {{- end }}
+</ul>
+<p class="sr" role="status"></p>

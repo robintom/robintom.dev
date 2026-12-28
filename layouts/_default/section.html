@@ -1,0 +1,13 @@
+{{- /* /posts/ and /til/ */ -}}
+{{ define "main" }}
+<main class="lists">
+  {{ partial "words.html" . }}
+  <h1 class="sr">{{ .Title }}</h1>
+  <div class="sheet">
+    {{ with .Params.intro }}<p class="intro">{{ . }}</p>{{ end }}
+    {{ if .Pages }}{{ partial "rows.html" (dict "pages" .Pages "dek" (eq .Section "posts")) }}{{ else }}<p class="intro">Nothing here yet.</p>{{ end }}
+  </div>
+  {{ partial "footer.html" . }}
+</main>
+{{ end }}
+{{ define "scripts" }}{{ partial "robin.html" . }}{{ end }}

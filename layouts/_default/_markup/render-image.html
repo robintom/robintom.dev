@@ -1,0 +1,5 @@
+{{- /* Local images get their size, so the page does not jump as they load, and open at full size when pressed. */ -}}
+{{- $src := .Destination | safeURL }}{{ $file := printf "static%s" .Destination }}
+{{- if and (hasPrefix .Destination "/") (fileExists $file) }}{{ $i := imageConfig $file -}}
+<a class="pic" href="{{ $src }}"><img src="{{ $src }}" alt="{{ .Text }}" width="{{ $i.Width }}" height="{{ $i.Height }}" loading="lazy" decoding="async"></a>
+{{- else }}<img src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">{{ end -}}

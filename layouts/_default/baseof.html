@@ -1,22 +1,17 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}" data-theme="light">
+<html lang="{{ site.Language.Lang }}" data-theme="light">
 <head>
   {{- partial "head.html" . -}}
 </head>
 <body>
-  {{/* Film grain sits over the whole page, as it does on every artboard. */}}
-  <div class="grain" aria-hidden="true"></div>
-
-  {{- partial "header.html" . -}}
-
-  <main class="main">
+  <div class="v">
+    {{- partial "header.html" . -}}
     {{- block "main" . }}{{- end }}
-  </main>
-
-  {{- partial "footer.html" . -}}
-
-  <script src="/js/theme.js"></script>
-  <script src="/js/tag-filter.js"></script>
-  <script src="/js/site.js"></script>
+  </div>
+  {{- $js := slice "js/core.js" "js/sky.js" "js/site.js" }}
+  {{- $files := slice }}{{ range $js }}{{ $files = $files | append (resources.Get .) }}{{ end }}
+  {{- $site := $files | resources.Concat "js/site.bundle.js" | minify | fingerprint }}
+  <script defer src="{{ $site.RelPermalink }}"></script>
+  {{- block "scripts" . }}{{- end }}
 </body>
 </html>

@@ -1,0 +1,42 @@
+/* The home page: headline, story buttons and the branch */
+.v main:not(.art){position:relative;max-width:1060px;margin:0 auto;padding:0 18px}
+.v .hero{text-align:center;display:flex;flex-direction:column;align-items:center}
+.v .stage3d{padding-top:clamp(176px,25vh,222px);width:100%;-webkit-touch-callout:none}
+.v[data-flat] .stage3d{padding-top:clamp(40px,9vh,90px)}
+.v .hero h1{font-size:clamp(47px,8.3vw,98px);line-height:1.04;letter-spacing:-.055em;font-weight:600;-webkit-user-select:none;user-select:none}
+.v .hero h1 .w{display:inline-block;cursor:pointer;will-change:transform}
+.v .hero .lead{color:var(--mut);font-size:clamp(17px,1.5vw,19px);line-height:1.55;max-width:33em;margin-top:22px;text-wrap:balance}
+/* Snow: flakes fall behind the words, and what lands moves with the word it landed on */
+.v .flurry{position:absolute;left:0;top:0;z-index:0;pointer-events:none}
+.v .cap{position:absolute;pointer-events:none}
+/* Things drawn over the page. None of them can be clicked, so none of them can get in the way. */
+.v .bird,.v .flock,.v .nest,.v .wood{position:absolute;left:0;top:0;pointer-events:none}
+.v .wood{z-index:0}.v .nest{z-index:1}.v .flock{z-index:3}.v .bird{z-index:4;opacity:0;transition:opacity 260ms ease}.v .bird[data-ready]{opacity:1}
+.v .nestlink{position:absolute;z-index:3;border-radius:50%}
+/* One row that changes with the story: start, status, finish */
+.v .act{position:relative;z-index:6;display:grid;margin-top:28px;width:100%;min-height:48px}
+.v .act>*{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity 200ms ease,transform 240ms var(--ease-out),filter 200ms ease}
+.v .act[data-state=idle]>:not(.idle),.v .act[data-state=busy]>:not(.busy),.v .act[data-state=end]>:not(.end){opacity:0;filter:blur(3px);transform:translateY(4px);pointer-events:none}
+.v .btn{display:inline-flex;align-items:center;font-weight:500;text-decoration:none;min-height:46px;padding:0 20px!important;border-radius:12px;font-size:16px;justify-content:center;background:var(--hl)}
+.v .btn.solid{background:var(--ink);color:var(--bg)}
+.v [data-sing]{min-width:148px}
+.v .act .busy{display:grid;grid-template-columns:1fr auto auto 1fr}
+.v .busy p{font-size:17px;font-variant-numeric:tabular-nums;text-align:right;text-wrap:balance}
+.v .icon{width:44px;height:44px;display:grid;place-items:center;color:var(--mut)}
+.v .icon .cross,.v .icon[aria-pressed=true] .waves{display:none}.v .icon[aria-pressed=true] .cross{display:block}
+@media (hover:hover) and (pointer:fine){.v .icon:hover{color:var(--ink)}.v .btn:not(.solid):hover{background:color-mix(in srgb,var(--hl) 82%,var(--ink))}.v .tags a:hover b,.v .tags button:hover b{text-decoration-color:var(--ink)}}
+/* Writing, hanging from the branch */
+.v .tags{list-style:none;padding:0;margin:34px auto 0!important;display:grid;grid-template-columns:1.6fr 1.3fr 1fr .8fr;gap:16px 22px;text-align:center;position:relative;z-index:1}
+.v .tags li{padding-top:46px}
+.v .hang{transform-origin:50% 0;will-change:transform;display:flex;flex-direction:column;align-items:center}
+.v .string{width:1px;height:56px;background:linear-gradient(var(--mut),color-mix(in srgb,var(--mut) 55%,var(--bg)))}
+.v .tags a,.v .tags button{display:block;text-decoration:none;padding:10px 6px!important;line-height:1.4;max-width:17em}
+.v .tags b{display:block;font-weight:500;font-size:17px;letter-spacing:-.012em;text-wrap:balance;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:transparent;transition:text-decoration-color 150ms ease}
+.v .tags span{display:block;color:var(--mut);font-size:14.5px;margin-top:5px}
+@media(max-width:860px){.v .tags{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.v .stage3d{padding-top:166px}.v .ln{display:block}.v .hero h1{font-size:clamp(40px,14.2vw,84px)}
+.v .tags{grid-template-columns:1fr 1fr;margin-top:26px!important}.v .tags li:nth-child(1),.v .tags li:nth-child(2){grid-column:1/-1}.v .tags b{font-size:16.5px}.v .act .busy{gap:4px;grid-template-columns:1fr auto auto}.v .busy p{font-size:16px;text-align:left}.v .btn{padding:0 16px!important}}
+/* Without WebGL or JavaScript there is no robin, so there is no room kept for it and no buttons for it */
+.v[data-flat] .act,html:not([data-js]) .act{display:none}html:not([data-js]) .stage3d{padding-top:clamp(40px,9vh,90px)}
+.v .more{position:relative;z-index:1;display:flex;justify-content:center;gap:28px;margin-top:40px!important}.v .more a{display:inline-flex;align-items:center;min-height:44px}
+.v[data-flat] .string,html:not([data-js]) .string{display:none}.v[data-flat] .tags li,html:not([data-js]) .tags li{padding-top:0!important}.v[data-flat] .tags,html:not([data-js]) .tags{margin-top:64px!important}

@@ -1,25 +1,19 @@
+{{- /* Posts and TILs */ -}}
 {{ define "main" }}
-<div class="wrap page-pad">
-<div class="page-single">
-  <article class="article">
-    <header class="post-header">
-      <p class="eyebrow">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-      </p>
-      <h1 class="post-title">{{ .Title }}</h1>
-      {{ with .Description }}
-        <p class="post-lede">{{ . }}</p>
-      {{ end }}
-    </header>
-
-    <div class="content">
-      {{ .Content }}
-    </div>
-
-    <nav class="post-nav" aria-label="Post navigation">
-      <a href="{{ .Parent.Permalink }}" class="arrow-link arrow-link-back"><span aria-hidden="true">&larr;</span> Back</a>
-    </nav>
+{{- $post := eq .Section "posts" }}{{ $heads := slice }}
+{{- range .Fragments.Headings }}{{ if eq .Level 2 }}{{ $heads = $heads | append . }}{{ end }}{{ range .Headings }}{{ if eq .Level 2 }}{{ $heads = $heads | append . }}{{ end }}{{ end }}{{ end }}
+{{- $long := ge (len $heads) 4 }}
+{{ if $long }}<nav class="ticks" aria-label="Sections">{{ range $heads }}<a href="#{{ .ID }}"><i></i><span>{{ .Title | plainify | htmlUnescape }}</span></a>{{ end }}</nav>{{ end }}
+<main class="art">
+  <article>
+    <h1>{{ .Title | .RenderString }}</h1>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ if $post }}<span>{{ math.Max 1 (math.Round (div (countwords .Content) 200.0)) }} minute read</span>{{ end }}</p>
+    {{ if $post }}{{ with .Description }}<p class="dek">{{ . }}</p>{{ end }}{{ end }}
+    {{ if $long }}<details class="inside"><summary>In this post</summary><ol>{{ range $heads }}<li><a href="#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a></li>{{ end }}</ol></details>{{ end }}
+    <div class="text">{{ .Content }}</div>
   </article>
-</div>
-</div>
+  {{ with .GetTerms "tags" }}<p class="filed">Filed under {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</p>{{ end }}
+  <nav class="end" aria-label="More writing"><a class="u" href="/{{ .Section }}/">{{ if $post }}All posts{{ else if eq .Section "til" }}All TILs{{ else }}Back{{ end }}</a>{{ with .NextInSection }}<a class="u" href="{{ .RelPermalink }}">Next: {{ .Title | .RenderString }}</a>{{ end }}</nav>
+  {{ partial "footer.html" . }}
+</main>
 {{ end }}
