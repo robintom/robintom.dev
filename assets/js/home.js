@@ -16,7 +16,7 @@ function mountHome(root) {
   const wood = new Branches(root); wood.layout();
   const mail = $('[data-mail]'); mail?.addEventListener('click', () => { navigator.clipboard?.writeText(mail.dataset.mail).catch(() => {}); const s = mail.querySelector('[data-sub]'); s.textContent = 'Copied'; clearTimeout(mail._t); mail._t = setTimeout(() => s.textContent = 'Copy my email', 1600); });
   let dead = false, off = null, early = null; const wait = e => { early = e.target.closest('[data-build],[data-sing]') || early; }; act.addEventListener('click', wait); // pressed before the robin has loaded
-  Promise.all([loadModel('robin'), document.fonts.ready]).then(() => { if (dead) return; const back = add('nest'), cv = add('bird'), front = add('nest front'); let R; try { R = new Renderer(cv); } catch (e) { console.warn(e.message); root.dataset.flat = ''; wood.layout(); return; } act.removeEventListener('click', wait); off = live(R, cv, back, front); cv.dataset.ready = ''; early?.click(); });
+  Promise.all([loadModel('robin'), document.fonts.ready]).then(() => { if (dead) return; const back = add('nest'), cv = add('bird'), front = add('nest front'); let R; try { R = new Renderer(cv); } catch (e) { console.warn(e.message); [back, cv, front].forEach(c => c.remove()); root.dataset.flat = ''; return; } act.removeEventListener('click', wait); off = live(R, cv, back, front); cv.dataset.ready = ''; early?.click(); }).catch(() => { root.dataset.flat = ''; });
   return () => { dead = true; off?.(); };
 
   function live(R, cv, back, front) {

@@ -39,3 +39,4 @@
 /* Without WebGL or JavaScript there is no robin, so there is no room kept for it and no buttons for it */
 .v[data-flat] .act,html:not([data-js]) .act{display:none}html:not([data-js]) .stage3d{padding-top:clamp(40px,9vh,90px)}
 .v .more{position:relative;z-index:1;display:flex;justify-content:center;gap:28px;margin-top:40px!important}.v .more a{display:inline-flex;align-items:center;min-height:44px}
+.v[data-flat] .string,html:not([data-js]) .string{display:none}.v[data-flat] .tags li,html:not([data-js]) .tags li{padding-top:0!important}.v[data-flat] .tags,html:not([data-js]) .tags{margin-top:64px!important}
